@@ -279,3 +279,53 @@ Example : {
     "age":"Age must be at least 18"
  }
 }
+
+
+  http
+            .csrf(csrf -> csrf.disable())
+            .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/recruiter/**").hasRole("RECRUITER")
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .anyRequest().authenticated()
+            )
+            .authenticationProvider(authenticationProvider())
+            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
+explanation of the above code in securityconfig
+CSRF stands for Cross-Site Request Forgery.
+It is a type of security attack where an attacker tricks an authenticated user's browser into sending an unwanted request to another website.
+
+What happens in traditional session-based authentication?
+Imagine you log in to an application.
+Step 1: You enter your username and password.
+Step 2: The server verifies your credentials.
+Step 3: The server creates a session.
+For example:
+Session ID: ABC123
+User: Chandana
+Role: RECRUITER
+The server stores this session information.
+Step 4: The browser receives a session ID.
+Step 5: Whenever you make another request, the browser sends that session ID.
+The server checks the session to identify you.
+
+In JWT Stateless authentication
+1. User logs in
+Username + Password
+2. Spring Boot verifies credentials
+AuthenticationManager / AuthenticationProvider
+3. JWT token is generated
+Server sends token to client
+4. Client sends JWT with every protected request
+Authorization: Bearer token
+5. JWT filter validates the token
+Authentication is established for this request
+6. Spring Security checks user permissions
+Allows or rejects the request
+
+Authorization – Who can access which API?
+This tells Spring Security:
+"Whenever an HTTP request comes to my application, check the security rules before allowing access."
