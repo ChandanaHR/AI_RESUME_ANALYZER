@@ -1,0 +1,16 @@
+1st file) axiosClient.js
+axiosClient is an Axios instance.
+Axios is a JavaScript library used to send HTTP requests from the frontend to the backend.
+./axiosClient means that we are importing it from the current folder.
+a) const axiosClient = axios.create({
+  baseURL: 'http://localhost:8080/api',
+});
+
+Interceptors:
+An interceptor is something that executes automatically before or after an HTTP request.
+Axios provides two types:
+1. Request interceptor – executes before sending a request to the backend.
+2. Response interceptor – executes after receiving a response from the backend.
+axiosClient.interceptors.request.use((config) => {})
+        Before sending any HTTP request to the backend, execute this function."
+        What is config? config is an object containing the details of the HTTP request.
