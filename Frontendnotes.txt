@@ -14,3 +14,25 @@ Axios provides two types:
 axiosClient.interceptors.request.use((config) => {})
         Before sending any HTTP request to the backend, execute this function."
         What is config? config is an object containing the details of the HTTP request.
+        A user logs in using:- Email- Password
+        Your Spring Boot backend validates the credentials and generates a JWT token.
+        Your React application stores this token in the browser's local storage.
+        const token = localStorage.getItem('token'); It retrieves the JWT token stored in the browser's local storage.
+the response interceptor handles responses coming from the backend.
+It has two functions.1. Success handler.2. Error handler.
+If the backend successfully processes the request, Axios executes this function.
+
+2nd file) authApi.js
+          authApi.js file is used to manage authentication-related API calls between your React frontend and Spring Boot backend.
+          What is payload?
+Payload means the data that we send from the frontend to the backend.
+Suppose a new user enters:
+- Name: Chandana
+- Email: chandana@gmail.com
+- Password: Password123
+The payload could be:
+const payload = {
+    name: "Chandana",
+    email: "chandana@gmail.com",
+    password: "Password123"
+};
