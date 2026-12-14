@@ -36,3 +36,29 @@ const payload = {
     email: "chandana@gmail.com",
     password: "Password123"
 };
+
+3rd file) profileApi.js
+
+
+4th file) AuthContext.jsx
+The purpose of AuthContext.jsx is to manage authentication information globally across your React application.
+In your Candidate Profile application, it helps React remember:
+1. Whether the candidate is logged in.
+2. Which authentication token belongs to the logged-in user.
+3. Which email is logged in.
+4. What role the user has (CANDIDATE, RECRUITER, ADMIN, etc.).
+5. How to log in and log out.
+Without Context API, you might have to pass authentication details from one component to another through props. 
+With Context API, multiple components can access the same authentication information.
+createContext()	Creates a shared context.
+useContext()	Allows components to access shared context data.
+useState()	Stores authentication information and updates the UI when it changes.
+AuthProvider is a component that provides authentication information to its child components.
+localStorage: It is browser storage that allows us to save data in the user's browser.
+              When the user refreshes the browser, the data remains available.
+Suppose the backend returns:
+{
+    "token": "abc123xyz",
+    "email": "candidate@gmail.com",
+    "role": "CANDIDATE"
+}
