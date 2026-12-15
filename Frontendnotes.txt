@@ -62,3 +62,10 @@ Suppose the backend returns:
     "email": "candidate@gmail.com",
     "role": "CANDIDATE"
 }
+
+5th file) ProtectedRoute.jsx
+The purpose of ProtectedRoute.jsx is to restrict access to certain pages in your React application unless the user is logged in.
+Navigate : Navigate is a component provided by React Router.
+Its purpose is to redirect the user from one route to another.
+const { auth } = useAuth(); This retrieves the auth object from AuthContext.jsx.
+
