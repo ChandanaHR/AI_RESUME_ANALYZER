@@ -69,3 +69,29 @@ Navigate : Navigate is a component provided by React Router.
 Its purpose is to redirect the user from one route to another.
 const { auth } = useAuth(); This retrieves the auth object from AuthContext.jsx.
 
+6th file) Register.jsx and Login.jsx
+const navigate = useNavigate(); used to navigate between pages
+useAuth():
+Gets the login function from your AuthContext.
+This function generally stores the authentication information, such as the JWT token and user details.
+When the user enters information, React updates the state. in form hook
+For example:
+{
+  fullName: "Rahul",
+  email: "rahul@gmail.com",
+  password: "Rahul@123",
+  role: "CANDIDATE"
+}
+
+const handleChange = (e) =>
+  setForm({
+    ...form,
+    [e.target.name]: e.target.value
+  });
+Suppose the user enters:
+Email: rahul@gmail.com
+The input has:
+name="email"
+Therefore:
+e.target.name  // email
+e.target.value // rahul@gmail.com
