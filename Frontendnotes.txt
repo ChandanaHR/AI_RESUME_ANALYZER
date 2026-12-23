@@ -95,3 +95,8 @@ name="email"
 Therefore:
 e.target.name  // email
 e.target.value // rahul@gmail.com
+const {data} = await registerUser(form): Send registration information to backend 
+2. login(data) updates your authentication context.
+3. navigate('/dashboard') redirects the user to the dashboard.
+
+Login.jsx file
