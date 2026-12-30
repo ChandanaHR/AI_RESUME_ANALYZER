@@ -100,3 +100,6 @@ const {data} = await registerUser(form): Send registration information to backen
 3. navigate('/dashboard') redirects the user to the dashboard.
 
 Login.jsx file
+
+
+routes/ ProtectedRoute.jsx
